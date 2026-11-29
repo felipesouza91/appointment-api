@@ -8,6 +8,9 @@ const envSchema = z.object({
   COOKIE_SECRET: z.string(),
   COOKIE_EXPIRATION_TIME: z.coerce.number().min(1),
   PROFILE: z.string().default(process.env.NODE_ENV ?? "DEV"),
+  ALLOWED_ORIGINS: z.preprocess((val: string) => {
+    return val.split(",");
+  }, z.array(z.string())),
 });
 
 export const appEnv = envSchema.parse(process.env);

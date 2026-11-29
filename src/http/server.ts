@@ -11,6 +11,8 @@ import {
   type ZodTypeProvider,
 } from "@fastify/type-provider-zod";
 
+import cors from "@fastify/cors";
+
 import appDiContainer from "@src/infra/cdi/cdi-config";
 
 import Fastify, {
@@ -58,7 +60,11 @@ await server.register(fastifySwagger, {
   transform: jsonSchemaTransform,
   transformObject: jsonSchemaTransformObject,
 });
+
 server.register(cookie, { secret: appEnv.COOKIE_SECRET });
+
+server.register(cors, { origin: appEnv.ALLOWED_ORIGINS });
+
 await server.register(fastifySwaggerUi, { routePrefix: "/docs" });
 
 await server.register(fastifyAuth);
