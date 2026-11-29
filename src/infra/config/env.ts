@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 const envSchema = z.object({
-  PORT: z.number().default(3000),
+  PORT: z.coerce.number().default(3000),
   DATABASE_URL: z.url().min(1),
   TOKEN_SECRET: z.string().min(64),
   TOKEN_EXPIRATION_TIME: z.coerce.number().min(1),
