@@ -63,7 +63,10 @@ await server.register(fastifySwagger, {
 
 server.register(cookie, { secret: appEnv.COOKIE_SECRET });
 
-server.register(cors, { origin: appEnv.ALLOWED_ORIGINS });
+server.register(cors, {
+  origin: appEnv.ALLOWED_ORIGINS,
+  credentials: true,
+});
 
 await server.register(fastifySwaggerUi, { routePrefix: "/docs" });
 
