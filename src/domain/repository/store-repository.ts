@@ -14,4 +14,8 @@ export interface StoreRepository {
   findByNameAndUserId(name: string, userId: string): Promise<Store | undefined>;
   findByIdAndEnabled(id: string): Promise<Store | undefined>;
   findByOwnerId(ownerId: string): Promise<Store[]>;
+  findByIdAndOwnerId(
+    storeId: string,
+    ownerId: string,
+  ): Promise<Store | undefined>;
 }

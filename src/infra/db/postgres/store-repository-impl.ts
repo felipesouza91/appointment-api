@@ -80,4 +80,19 @@ export class StoreRepositoryImpl implements StoreRepository {
     });
     return result;
   }
+  async findByIdAndOwnerId(
+    storeId: string,
+    ownerId: string,
+  ): Promise<Store | undefined> {
+    console.log(storeId);
+    console.log(ownerId);
+    const result = await db.query.stores.findFirst({
+      where: (feild, { eq, and }) =>
+        and(eq(feild.ownerId, ownerId), eq(feild.id, storeId)),
+      with: {
+        configurations: true,
+      },
+    });
+    return result;
+  }
 }
