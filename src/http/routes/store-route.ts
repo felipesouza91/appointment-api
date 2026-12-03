@@ -1,6 +1,7 @@
 import type { FastifyPluginOptions } from "fastify";
 import {
   createStoreOpenApi,
+  getStoreByIdOpenApi,
   getStoreByIdPeriodsOpenApi,
   getStoreOpenApi,
 } from "../openapi/store.schema";
@@ -62,6 +63,21 @@ export async function storeRoute(
         req.params.storeId,
         req.query.date,
       );
+      return replay.status(200).send(result);
+    },
+  );
+
+  serverInstance.get(
+    "/store/:storeId",
+    {
+      schema: {
+        ...getStoreByIdOpenApi,
+      },
+      preHandler: serverInstance.auth([serverInstance.verifyToken]),
+    },
+    async (req, replay) => {
+      const getStoreById = req.diScope.resolve("getStoreById");
+      const result = await getStoreById.find(req.params.storeId, req.user);
       return replay.status(200).send(result);
     },
   );
