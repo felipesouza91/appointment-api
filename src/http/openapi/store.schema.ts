@@ -50,3 +50,18 @@ export const getStoreByIdPeriodsOpenApi = {
     ...globalError,
   },
 };
+
+export const getStoreByIdOpenApi = {
+  params: z.object({
+    storeId: z.uuid(),
+  }),
+  security: [{ bearerAuth: [] }],
+  summary: "Get store data",
+  description: "Get store data",
+  tags: ["Store"],
+  response: {
+    200: storeResponse,
+    ...authErrors,
+    ...globalError,
+  },
+};
