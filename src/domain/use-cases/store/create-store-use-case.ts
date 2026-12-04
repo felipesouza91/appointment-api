@@ -8,7 +8,7 @@ export type StoreInput = Omit<
   Store,
   "id" | "createdAt" | "updatedAt" | "ownerId" | "configurations"
 > & {
-  configurations: StoreDayConfigInput[];
+  configurations?: StoreDayConfigInput[];
 };
 
 export interface CreateStoreUseCase {

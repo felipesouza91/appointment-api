@@ -20,7 +20,7 @@ export class StoreRepositoryImpl implements StoreRepository {
         }
 
         let savedConfig: InferSelectModel<typeof storeConfigurations>[] = [];
-        if (configurations) {
+        if (configurations && configurations.length > 0) {
           const formatedInput = configurations.map((config) => ({
             ...config,
             storeId: store.id,
@@ -42,6 +42,7 @@ export class StoreRepositoryImpl implements StoreRepository {
           })),
         };
       } catch (error) {
+        console.error(error);
         tx.rollback();
         throw new DbError("Error durring create store", { cause: error });
       }
@@ -74,6 +75,21 @@ export class StoreRepositoryImpl implements StoreRepository {
   async findByOwnerId(ownerId: string): Promise<Store[]> {
     const result = await db.query.stores.findMany({
       where: (feild, { eq }) => eq(feild.ownerId, ownerId),
+      with: {
+        configurations: true,
+      },
+    });
+    return result;
+  }
+  async findByIdAndOwnerId(
+    storeId: string,
+    ownerId: string,
+  ): Promise<Store | undefined> {
+    console.log(storeId);
+    console.log(ownerId);
+    const result = await db.query.stores.findFirst({
+      where: (feild, { eq, and }) =>
+        and(eq(feild.ownerId, ownerId), eq(feild.id, storeId)),
       with: {
         configurations: true,
       },
