@@ -20,7 +20,7 @@ export class StoreRepositoryImpl implements StoreRepository {
         }
 
         let savedConfig: InferSelectModel<typeof storeConfigurations>[] = [];
-        if (configurations) {
+        if (configurations && configurations.length > 0) {
           const formatedInput = configurations.map((config) => ({
             ...config,
             storeId: store.id,
@@ -42,6 +42,7 @@ export class StoreRepositoryImpl implements StoreRepository {
           })),
         };
       } catch (error) {
+        console.error(error);
         tx.rollback();
         throw new DbError("Error durring create store", { cause: error });
       }

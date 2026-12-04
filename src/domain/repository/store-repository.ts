@@ -6,7 +6,7 @@ export type StoreInputDb = Omit<
   Store,
   "id" | "createdAt" | "updatedAt" | "configurations"
 > & {
-  configurations: StoreDayConfigInput[];
+  configurations?: StoreDayConfigInput[];
 };
 
 export interface StoreRepository {

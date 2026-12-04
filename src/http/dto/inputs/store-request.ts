@@ -42,5 +42,5 @@ export const createStoreRequest = z.object({
   description: z.string(),
   address: z.string(),
   scheduleDuration: z.number(),
-  configurations: z.array(daysConfig),
+  configurations: z.array(daysConfig).optional(),
 });
