@@ -7,6 +7,7 @@ export const storeResumeResponse = z.object({
   description: z.string(),
   address: z.string(),
   scheduleDuration: z.number(),
+  slug: z.string(),
   createdAt: z.date(),
   updatedAt: z.date().nullable(),
 });
@@ -26,6 +27,7 @@ export const storeResponse = z.object({
   scheduleDuration: z.number(),
   createdAt: z.date(),
   updatedAt: z.date().nullable(),
+  slug: z.string(),
   configurations: z.array(storeDayConfigResponse).optional(),
 });
 
@@ -42,5 +44,6 @@ export const storeWithPeriodsResponse = z.object({
   scheduleDuration: z.number(),
   createdAt: z.date(),
   updatedAt: z.date().nullable(),
+  slug: z.string(),
   periods: z.array(storePeriod),
 });
