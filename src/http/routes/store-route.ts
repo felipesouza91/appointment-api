@@ -3,6 +3,7 @@ import {
   createStoreOpenApi,
   getStoreByIdOpenApi,
   getStoreByIdPeriodsOpenApi,
+  getStoreBySlugOpenApi,
   getStoreOpenApi,
 } from "../openapi/store.schema";
 import type { FastifyZodType } from "../server";
@@ -22,7 +23,10 @@ export async function storeRoute(
     async (req, replay) => {
       const createStoreUseCase = req.diScope.resolve("createStoreUseCase");
       const result = await createStoreUseCase.create(req.body, req.user);
-      return replay.status(201).send(result);
+      return replay.status(201).send({
+        ...result,
+        slug: result.name.replaceAll(" ", "-").toLowerCase(),
+      });
     },
   );
 
@@ -45,6 +49,7 @@ export async function storeRoute(
         name: data.name,
         scheduleDuration: data.scheduleDuration,
         updatedAt: data.updatedAt,
+        slug: data.name.replaceAll(" ", "-").toLowerCase(),
       }));
       return replay.status(200).send(formated);
     },
@@ -78,7 +83,27 @@ export async function storeRoute(
     async (req, replay) => {
       const getStoreById = req.diScope.resolve("getStoreById");
       const result = await getStoreById.find(req.params.storeId, req.user);
-      return replay.status(200).send(result);
+      return replay.status(200).send({
+        ...result,
+        slug: result.name.replaceAll(" ", "-").toLowerCase(),
+      });
+    },
+  );
+
+  serverInstance.get(
+    "/store/:slug/info",
+    {
+      schema: {
+        ...getStoreBySlugOpenApi,
+      },
+    },
+    async (req, replay) => {
+      const getStoreBySlug = req.diScope.resolve("getStoreBySlug");
+      const result = await getStoreBySlug.find(req.params.slug, req.query.date);
+      return replay.status(200).send({
+        ...result,
+        slug: result.name.replaceAll(" ", "-").toLowerCase(),
+      });
     },
   );
 }
