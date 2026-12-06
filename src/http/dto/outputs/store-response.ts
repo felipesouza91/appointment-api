@@ -33,3 +33,14 @@ export const storePeriod = z.object({
   date: z.date(),
   available: z.boolean(),
 });
+
+export const storeWithPeriodsResponse = z.object({
+  id: z.string(),
+  name: z.string(),
+  description: z.string(),
+  address: z.string(),
+  scheduleDuration: z.number(),
+  createdAt: z.date(),
+  updatedAt: z.date().nullable(),
+  periods: z.array(storePeriod),
+});

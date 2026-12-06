@@ -41,6 +41,8 @@ export const createStoreRequest = z.object({
   name: z.string(),
   description: z.string(),
   address: z.string(),
-  scheduleDuration: z.number(),
+  scheduleDuration: z
+    .number()
+    .min(1, "Schedule duration must be at least 1 minute"),
   configurations: z.array(daysConfig).optional(),
 });

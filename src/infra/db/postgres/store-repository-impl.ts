@@ -3,7 +3,7 @@ import type {
   StoreInputDb,
   StoreRepository,
 } from "@src/domain/repository/store-repository";
-import { and, eq, type InferSelectModel } from "drizzle-orm";
+import { and, eq, like, type InferSelectModel } from "drizzle-orm";
 import db from "../connection";
 import { DbError } from "../errors/db-erro";
 import { storeConfigurations } from "../schema";
@@ -90,6 +90,16 @@ export class StoreRepositoryImpl implements StoreRepository {
     const result = await db.query.stores.findFirst({
       where: (feild, { eq, and }) =>
         and(eq(feild.ownerId, ownerId), eq(feild.id, storeId)),
+      with: {
+        configurations: true,
+      },
+    });
+    return result;
+  }
+
+  async findByNameIgnoreSensitive(name: string): Promise<Store | undefined> {
+    const result = await db.query.stores.findFirst({
+      where: (feild, { eq, and }) => like(feild.name, `%${name}%`),
       with: {
         configurations: true,
       },

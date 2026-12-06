@@ -6,6 +6,7 @@ import {
   storePeriod,
   storeResponse,
   storeResumeResponse,
+  storeWithPeriodsResponse,
 } from "../dto/outputs/store-response";
 import { authErrors, globalError } from "./global-error.schema";
 
@@ -61,6 +62,23 @@ export const getStoreByIdOpenApi = {
   tags: ["Store"],
   response: {
     200: storeResponse,
+    ...authErrors,
+    ...globalError,
+  },
+};
+
+export const getStoreBySlugOpenApi = {
+  params: z.object({
+    slug: z.string(),
+  }),
+  querystring: z.object({
+    date: z.coerce.date().optional().default(new UTCDate()),
+  }),
+  summary: "Get store data",
+  description: "Get store data",
+  tags: ["Store"],
+  response: {
+    200: storeWithPeriodsResponse,
     ...authErrors,
     ...globalError,
   },

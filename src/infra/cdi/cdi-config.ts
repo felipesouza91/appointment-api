@@ -6,6 +6,7 @@ import { SignInUseCase } from "@src/domain/use-cases/user/sign-in-use-case";
 import { CreateAppointmentImpl } from "@src/domain/use-cases/appointments/create-appointment-use-case";
 import { CreateStoreUseCaseImpl } from "@src/domain/use-cases/store/create-store-use-case";
 import { GetStoreByIdUseCaseImpl } from "@src/domain/use-cases/store/get-store-by-id-use.case";
+import { GetStoreBySlugUseCaseImpl } from "@src/domain/use-cases/store/get-store-by-slug";
 import { GetStoreUseCaseImpl } from "@src/domain/use-cases/store/get-store-use-case";
 import { GetStorePeriodByIdUseCaseImpl } from "@src/domain/use-cases/store/get-storepriod-by-id-use-case";
 import { UserRespositoryImpl } from "@src/infra/db/postgres/user-repository-impl";
@@ -55,7 +56,9 @@ diContainer.register({
   getStoreById: asClass(GetStoreByIdUseCaseImpl, {
     lifetime: Lifetime.SINGLETON,
   }),
-
+  getStoreBySlug: asClass(GetStoreBySlugUseCaseImpl, {
+    lifetime: Lifetime.SINGLETON,
+  }),
   crypto: asClass(BunCryptography, {
     lifetime: Lifetime.SINGLETON,
   }),
