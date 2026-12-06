@@ -9,6 +9,7 @@ import {
   isBefore,
   isEqual,
   parse,
+  sub,
 } from "date-fns";
 
 export interface GetStorePeriodByIdUseCase {
@@ -55,7 +56,9 @@ export class GetStorePeriodByIdUseCaseImpl implements GetStorePeriodByIdUseCase 
     const periods: StorePeriod[] = times!
       .flatMap((item) => {
         const startDate = parse(item.startHour, "HH:mm", inputUTC);
-        const endDate = parse(item.endHour, "HH:mm", inputUTC);
+        const endDate = sub(parse(item.endHour, "HH:mm", inputUTC), {
+          minutes: existsStore.scheduleDuration,
+        });
         return eachMinuteOfInterval(
           { start: startDate, end: endDate },
           { step: existsStore.scheduleDuration },

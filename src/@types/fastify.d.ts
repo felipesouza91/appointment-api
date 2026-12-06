@@ -6,6 +6,7 @@ import type { CreateAppointmentUseCase } from "@src/domain/use-cases/appointment
 import type { GetAppointmentsUseCase } from "@src/domain/use-cases/appointments/get-appointment-use-case";
 import type { CreateStoreUseCase } from "@src/domain/use-cases/store/create-store-use-case";
 import type { GetStoreByIdUseCase } from "@src/domain/use-cases/store/get-store-by-id-use.case";
+import type { GetStoreBySlugUseCase } from "@src/domain/use-cases/store/get-store-by-slug";
 import type { GetStoreUseCase } from "@src/domain/use-cases/store/get-store-use-case";
 import type { GetStorePeriodByIdUseCase } from "@src/domain/use-cases/store/get-storepriod-by-id-use-case";
 import type { CreateUserUseCase } from "@src/domain/use-cases/user/create-user-use-case";
@@ -38,7 +39,7 @@ declare module "@fastify/awilix" {
     userRepository: UserRepository;
     appointmentRepository: AppointmentRepository;
     storeRepository: StoreRepository;
-
+    getStoreBySlug: GetStoreBySlugUseCase;
     crypto: Cryptography;
     token: Token;
   }

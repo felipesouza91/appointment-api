@@ -18,4 +18,5 @@ export interface StoreRepository {
     storeId: string,
     ownerId: string,
   ): Promise<Store | undefined>;
+  findByNameIgnoreSensitive(name: string): Promise<Store | undefined>;
 }
