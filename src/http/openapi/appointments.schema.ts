@@ -4,6 +4,7 @@ import { appointmentRequest } from "../dto/inputs/appointment-request";
 import {
   appointmentResponse,
   createAppointmentResponse,
+  getAppointmentByIdResponse,
 } from "../dto/outputs/appointments-output";
 import { errorResponse } from "../dto/outputs/error-output";
 import { authErrors, globalError } from "./global-error.schema";
@@ -36,6 +37,20 @@ export const createAppointment = {
   response: {
     201: createAppointmentResponse.describe("Create appointment success"),
     400: errorResponse.describe("Validation error"),
+    ...globalError,
+  },
+};
+
+export const getAppointmentById = {
+  params: z.object({
+    id: z.string(),
+  }),
+  summary: "Get appointment by id",
+  description: "Get appointment by id",
+  tags: ["Appointments"],
+  response: {
+    200: getAppointmentByIdResponse,
+    ...authErrors,
     ...globalError,
   },
 };

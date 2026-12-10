@@ -24,4 +24,6 @@ export interface AppointmentRepository {
   findWitFilter(filter: FindAppointmentWithFilter): Promise<Appointment[]>;
 
   findByStoreIdAndDate(storeId: string, date: Date): Promise<Appointment[]>;
+
+  findById(id: string): Promise<Appointment | undefined>;
 }

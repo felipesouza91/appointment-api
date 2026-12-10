@@ -110,4 +110,14 @@ export class AppointmentRepositoryImpl implements AppointmentRepository {
       store: store as Store,
     }));
   }
+
+  async findById(id: string): Promise<Appointment | undefined> {
+    const result = await db.query.appointments.findFirst({
+      where: (field, { eq }) => eq(field.id, id),
+      with: {
+        store: true,
+      },
+    });
+    return result;
+  }
 }
