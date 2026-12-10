@@ -4,6 +4,7 @@ import { CreateUserUseCase } from "@src/domain/use-cases/user/create-user-use-ca
 import { SignInUseCase } from "@src/domain/use-cases/user/sign-in-use-case";
 
 import { CreateAppointmentImpl } from "@src/domain/use-cases/appointments/create-appointment-use-case";
+import { GetAppointmentByIdImpl } from "@src/domain/use-cases/appointments/get-appointment-by.id";
 import { CreateStoreUseCaseImpl } from "@src/domain/use-cases/store/create-store-use-case";
 import { GetStoreByIdUseCaseImpl } from "@src/domain/use-cases/store/get-store-by-id-use.case";
 import { GetStoreBySlugUseCaseImpl } from "@src/domain/use-cases/store/get-store-by-slug";
@@ -57,6 +58,9 @@ diContainer.register({
     lifetime: Lifetime.SINGLETON,
   }),
   getStoreBySlug: asClass(GetStoreBySlugUseCaseImpl, {
+    lifetime: Lifetime.SINGLETON,
+  }),
+  getAppointmentById: asClass(GetAppointmentByIdImpl, {
     lifetime: Lifetime.SINGLETON,
   }),
   crypto: asClass(BunCryptography, {

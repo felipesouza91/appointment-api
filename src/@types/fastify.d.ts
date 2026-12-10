@@ -3,6 +3,7 @@ import type { Token } from "@src/domain/protocols/token";
 import type { StoreRepository } from "@src/domain/repository/store-repository";
 import type { UserRepository } from "@src/domain/repository/user-repository";
 import type { CreateAppointmentUseCase } from "@src/domain/use-cases/appointments/create-appointment-use-case";
+import type { GetAppointmentById } from "@src/domain/use-cases/appointments/get-appointment-by.id";
 import type { GetAppointmentsUseCase } from "@src/domain/use-cases/appointments/get-appointment-use-case";
 import type { CreateStoreUseCase } from "@src/domain/use-cases/store/create-store-use-case";
 import type { GetStoreByIdUseCase } from "@src/domain/use-cases/store/get-store-by-id-use.case";
@@ -36,6 +37,7 @@ declare module "@fastify/awilix" {
     getStoreUseCase: GetStoreUseCase;
     getStorePeriodById: GetStorePeriodByIdUseCase;
     getStoreById: GetStoreByIdUseCase;
+    getAppointmentById: GetAppointmentById;
     userRepository: UserRepository;
     appointmentRepository: AppointmentRepository;
     storeRepository: StoreRepository;
