@@ -5,6 +5,12 @@ export const storeAppointmentResponse = z.object({
   name: z.string(),
 });
 
+export const storeAppointmentByIdResponse = z.object({
+  id: z.string(),
+  name: z.string(),
+  address: z.string(),
+});
+
 export const appointmentResponse = z.object({
   id: z.string(),
   scheduledAt: z.date(),
@@ -20,4 +26,13 @@ export const createAppointmentResponse = z.object({
   createdAt: z.date(),
   clientName: z.string(),
   clientPhone: z.string(),
+});
+
+export const getAppointmentByIdResponse = z.object({
+  id: z.string(),
+  scheduledAt: z.date(),
+  createdAt: z.date(),
+  clientName: z.string(),
+  clientPhone: z.string(),
+  store: storeAppointmentByIdResponse,
 });

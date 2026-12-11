@@ -37,8 +37,8 @@ export async function appErrorHanlder(
   }
 
   if (error instanceof EntityNotFound) {
-    return reply.status(400).send({
-      statusCode: 400,
+    return reply.status(404).send({
+      statusCode: 404,
       title: "Entity not found",
       detail: error.message,
       timestamp: new UTCDate().getTime(),

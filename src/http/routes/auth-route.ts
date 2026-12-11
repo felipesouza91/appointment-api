@@ -32,6 +32,7 @@ export async function authRoutes(
       replay.setCookie("auth", token.accessToken, {
         httpOnly: true,
         maxAge: appEnv.COOKIE_EXPIRATION_TIME,
+        secure: true,
         path: "/",
       });
       return replay.send(token);
