@@ -9,6 +9,7 @@ export const storeAppointmentByIdResponse = z.object({
   id: z.string(),
   name: z.string(),
   address: z.string(),
+  scheduleDuration: z.number(),
 });
 
 export const appointmentResponse = z.object({
